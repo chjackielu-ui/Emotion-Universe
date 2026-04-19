@@ -1,0 +1,26 @@
+import 'dotenv/config'
+import mysql from 'mysql2/promise'
+import type { RowDataPacket } from 'mysql2'
+
+export const pool = mysql.createPool({
+  host: process.env.MYSQL_HOST || '127.0.0.1',
+  port: Number(process.env.MYSQL_PORT || 3306),
+  user: process.env.MYSQL_USER || 'root',
+  password: process.env.MYSQL_PASSWORD || '',
+  database: process.env.MYSQL_DATABASE || 'emotion_universe',
+  connectionLimit: 10,
+  namedPlaceholders: true,
+  dateStrings: false,
+})
+
+export async function pingDb() {
+  const conn = await pool.getConnection()
+  try {
+    await conn.ping()
+  } finally {
+    conn.release()
+  }
+}
+
+export type Rows<T> = (T & RowDataPacket)[]
+

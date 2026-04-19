@@ -1,0 +1,490 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #eef3ff;
+  --bg-secondary: #dde8ff;
+  --bg-base: #060915;
+  --bg-elevated: rgba(17, 25, 49, 0.72);
+  --bg-surface: rgba(24, 35, 67, 0.58);
+  --bg-main-gradient:
+    radial-gradient(circle at 15% 10%, rgba(99, 113, 255, 0.32), transparent 35%),
+    radial-gradient(circle at 85% 10%, rgba(92, 224, 210, 0.22), transparent 30%),
+    radial-gradient(circle at 50% 100%, rgba(120, 85, 255, 0.2), transparent 35%),
+    linear-gradient(160deg, #050813 0%, #090f22 48%, #050813 100%);
+  --bg-soft-glow:
+    radial-gradient(circle at 18% 14%, rgba(99, 113, 255, 0.2), transparent 38%),
+    radial-gradient(circle at 82% 20%, rgba(92, 224, 210, 0.14), transparent 36%);
+  --bg-flow-band: linear-gradient(125deg, transparent 20%, rgba(145, 160, 255, 0.08) 50%, transparent 80%);
+  --bg-flow-opacity: 0;
+  --bg-orb-1: rgba(99, 113, 255, 0.2);
+  --bg-orb-2: rgba(92, 224, 210, 0.15);
+  --bg-orb-3: rgba(139, 112, 255, 0.1);
+  --primary: #7a8cff;
+  --primary-soft: rgba(122, 140, 255, 0.2);
+  --secondary: #5ce0d2;
+  --accent: #a183ff;
+  --btn-primary-gradient: linear-gradient(145deg, #8a91ff 0%, #6d7cff 65%, #5f6fe8 100%);
+  --btn-primary-shadow: 0 14px 30px rgba(31, 36, 89, 0.45);
+  --hover-glow-gradient: radial-gradient(circle at 50% 50%, rgba(123, 140, 255, 0.24), transparent 68%);
+  --text-primary: #111f3a;
+  --text-secondary: #2a3b62;
+  --text-muted: #5b6f9a;
+  --border-color: rgba(116, 141, 201, 0.28);
+  --border: var(--border-color);
+  --input-bg: rgba(246, 251, 255, 0.86);
+  --input-border: rgba(112, 146, 203, 0.38);
+  --button-primary-bg: linear-gradient(145deg, #6d85ff 0%, #5d77ef 62%, #4d68d4 100%);
+  --button-primary-text: #f3f7ff;
+  --button-secondary-bg: rgba(231, 239, 255, 0.86);
+  --button-secondary-text: #21345a;
+  --glow-color: rgba(95, 125, 240, 0.26);
+  --surface-overlay: rgba(240, 248, 255, 0.34);
+  --card-bg: linear-gradient(155deg, rgba(24, 36, 70, 0.72), rgba(14, 21, 42, 0.6));
+  --card-border: rgba(147, 167, 231, 0.25);
+  --card-inner-border: rgba(255, 255, 255, 0.05);
+  --card-glow: radial-gradient(circle at 80% -10%, rgba(122, 140, 255, 0.16), transparent 50%);
+  --modal-overlay: rgba(3, 5, 14, 0.5);
+  --modal-bg: linear-gradient(155deg, rgba(24, 36, 70, 0.78), rgba(10, 18, 37, 0.72));
+  --modal-border: rgba(147, 167, 231, 0.32);
+  --tag-default-border: rgba(147, 167, 231, 0.25);
+  --tag-default-bg: rgba(255, 255, 255, 0.08);
+  --tag-default-text: var(--text-secondary);
+  --tag-success-border: rgba(123, 243, 192, 0.45);
+  --tag-success-bg: rgba(86, 216, 143, 0.16);
+  --tag-success-text: #b8ffe0;
+  --tag-warning-border: rgba(255, 208, 109, 0.5);
+  --tag-warning-bg: rgba(255, 208, 109, 0.18);
+  --tag-warning-text: #ffeec5;
+  --tag-danger-border: rgba(255, 123, 157, 0.5);
+  --tag-danger-bg: rgba(255, 123, 157, 0.16);
+  --tag-danger-text: #ffd0dd;
+  --chart-axis: rgba(255, 255, 255, 0.22);
+  --chart-label: #bec9e9;
+  --chart-grid: rgba(255, 255, 255, 0.08);
+  --chart-line-start: #8a9aff;
+  --chart-line-end: #7e8fff;
+  --chart-area-start: rgba(138, 154, 255, 0.35);
+  --chart-area-end: rgba(138, 154, 255, 0.02);
+  --chart-tooltip-bg: rgba(12, 18, 38, 0.92);
+  --chart-tooltip-border: rgba(147, 167, 231, 0.35);
+  --chart-tooltip-text: #eff4ff;
+  --success: #56d88f;
+  --warning: #ffd06d;
+  --danger: #ff7b9d;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --blur-md: 18px;
+  --card-shadow: 0 14px 30px rgba(42, 65, 117, 0.16);
+  --shadow-soft: var(--card-shadow);
+  --shadow-focus: 0 0 0 3px rgba(122, 140, 255, 0.25);
+  font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-main-gradient);
+  color: var(--text-primary);
+  line-height: 1.55;
+  transition: background 380ms ease, color 280ms ease;
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: -30%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::before {
+  background: var(--bg-soft-glow);
+  opacity: 1;
+}
+
+body::after {
+  background: var(--bg-flow-band);
+  opacity: var(--bg-flow-opacity);
+  background-size: 220% 220%;
+  animation: eu-aurora-flow 22s ease-in-out infinite;
+}
+
+body,
+.eu-glass,
+button,
+input,
+textarea,
+select,
+[data-theme-surface='true'] {
+  transition:
+    background-color 320ms ease,
+    color 260ms ease,
+    border-color 300ms ease,
+    box-shadow 340ms ease;
+}
+
+html[data-scheme='light'] {
+  --bg-primary: #eef3ff;
+  --bg-secondary: #dde8ff;
+  --bg-elevated: rgba(255, 255, 255, 0.78);
+  --bg-main-gradient: linear-gradient(160deg, #f8fcff 0%, #eef3ff 48%, #f6fbff 100%);
+  --bg-soft-glow:
+    radial-gradient(circle at 18% 14%, rgba(99, 113, 255, 0.18), transparent 38%),
+    radial-gradient(circle at 82% 20%, rgba(92, 224, 210, 0.12), transparent 36%);
+  --bg-flow-opacity: 0.85;
+  --card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.88), rgba(236, 244, 255, 0.78));
+  --card-border: rgba(116, 141, 201, 0.3);
+  --card-shadow: 0 14px 30px rgba(42, 65, 117, 0.16);
+  --text-primary: #111f3a;
+  --text-secondary: #2a3b62;
+  --text-muted: #4a6290;
+  --border-color: rgba(116, 141, 201, 0.28);
+  --input-bg: rgba(246, 251, 255, 0.86);
+  --input-border: rgba(112, 146, 203, 0.38);
+  --button-primary-bg: linear-gradient(145deg, #6d85ff 0%, #5d77ef 62%, #4d68d4 100%);
+  --button-primary-text: #f3f7ff;
+  --button-secondary-bg: rgba(231, 239, 255, 0.86);
+  --button-secondary-text: #21345a;
+  --glow-color: rgba(95, 125, 240, 0.26);
+  --surface-overlay: rgba(240, 248, 255, 0.34);
+  --bg-base: var(--bg-primary);
+  --bg-surface: var(--bg-secondary);
+  --border: var(--border-color);
+  --shadow-soft: var(--card-shadow);
+
+  --card-inner-border: rgba(18, 33, 62, 0.10);
+  --tag-default-border: rgba(103, 202, 203, 0.36);
+  --tag-default-bg: rgba(70, 120, 160, 0.06);
+  --tag-default-text: var(--text-secondary);
+
+  /* ECharts/light readability tokens */
+  --chart-axis: rgba(17, 31, 58, 0.25);
+  --chart-label: rgba(17, 31, 58, 0.75);
+  --chart-grid: rgba(17, 31, 58, 0.10);
+  --chart-tooltip-bg: rgba(255, 255, 255, 0.92);
+  --chart-tooltip-border: rgba(147, 167, 231, 0.58);
+  --chart-tooltip-text: #0b1730;
+}
+
+html[data-scheme='dark'] {
+  --bg-primary: #091425;
+  --bg-secondary: #0f2035;
+  --bg-elevated: rgba(14, 27, 45, 0.82);
+  --card-bg: linear-gradient(155deg, rgba(17, 31, 52, 0.86), rgba(11, 22, 38, 0.82));
+  --card-border: rgba(102, 134, 198, 0.36);
+  --card-shadow: 0 18px 36px rgba(3, 10, 20, 0.5);
+  --text-primary: #e6efff;
+  --text-secondary: #b9caeb;
+  --text-muted: #8ea3cb;
+  --border-color: rgba(93, 121, 182, 0.36);
+  --input-bg: rgba(13, 24, 41, 0.72);
+  --input-border: rgba(97, 126, 191, 0.45);
+  --button-primary-bg: linear-gradient(145deg, #7b91ff 0%, #6681f1 62%, #5471dd 100%);
+  --button-primary-text: #eef3ff;
+  --button-secondary-bg: rgba(25, 41, 68, 0.78);
+  --button-secondary-text: #d7e2fa;
+  --glow-color: rgba(106, 130, 223, 0.2);
+  --surface-overlay: rgba(15, 26, 42, 0.44);
+  --bg-main-gradient:
+    radial-gradient(circle at 16% 12%, rgba(85, 110, 194, 0.28), transparent 36%),
+    radial-gradient(circle at 84% 12%, rgba(61, 168, 184, 0.16), transparent 30%),
+    radial-gradient(circle at 56% 95%, rgba(88, 108, 184, 0.16), transparent 36%),
+    linear-gradient(160deg, #07101e 0%, #0c1a2f 44%, #081426 100%);
+  --bg-soft-glow:
+    radial-gradient(circle at 18% 14%, rgba(108, 129, 226, 0.12), transparent 38%),
+    radial-gradient(circle at 82% 20%, rgba(76, 179, 168, 0.08), transparent 36%);
+  --bg-flow-band: linear-gradient(125deg, transparent 24%, rgba(119, 142, 235, 0.06) 50%, transparent 78%);
+  --bg-orb-1: rgba(104, 127, 223, 0.16);
+  --bg-orb-2: rgba(71, 174, 165, 0.12);
+  --bg-orb-3: rgba(95, 117, 204, 0.14);
+  --card-inner-border: rgba(186, 208, 255, 0.16);
+  --card-glow: radial-gradient(circle at 80% -10%, rgba(122, 140, 255, 0.14), transparent 50%);
+  --modal-overlay: rgba(5, 11, 19, 0.62);
+  --modal-bg: linear-gradient(155deg, rgba(16, 31, 52, 0.86), rgba(10, 21, 38, 0.82));
+  --modal-border: rgba(110, 136, 204, 0.44);
+  --tag-default-bg: rgba(26, 42, 68, 0.8);
+  --tag-default-text: #c6d6f4;
+  --chart-axis: rgba(134, 163, 230, 0.28);
+  --chart-label: #c4d6f1;
+  --chart-grid: rgba(106, 130, 194, 0.2);
+  --chart-line-start: #8ea6ff;
+  --chart-line-end: #6fd0ff;
+  --chart-area-start: rgba(142, 166, 255, 0.34);
+  --chart-area-end: rgba(111, 208, 255, 0.08);
+  --chart-tooltip-bg: rgba(14, 28, 47, 0.94);
+  --chart-tooltip-border: rgba(123, 151, 219, 0.44);
+  --chart-tooltip-text: #ecf4ff;
+  --cursor-dot: #e5eeff;
+  --cursor-shadow: rgba(137, 163, 255, 0.72);
+  --cursor-ring-gradient: radial-gradient(circle at 28% 28%, rgba(141, 165, 255, 0.24), rgba(97, 199, 190, 0.16), rgba(0, 0, 0, 0));
+  --bg-base: var(--bg-primary);
+  --bg-surface: var(--bg-secondary);
+  --border: var(--border-color);
+  --shadow-soft: var(--card-shadow);
+}
+
+html[data-skin='aurora'][data-scheme='light'] {
+  --bg-main-gradient:
+    radial-gradient(circle at 18% 14%, rgba(75, 225, 203, 0.22), transparent 36%),
+    radial-gradient(circle at 82% 18%, rgba(124, 145, 255, 0.24), transparent 34%),
+    radial-gradient(circle at 56% 88%, rgba(254, 173, 221, 0.14), transparent 40%),
+    linear-gradient(160deg, #f1fbff 0%, #e5f8ff 42%, #edf2ff 100%);
+  --bg-soft-glow:
+    radial-gradient(circle at 20% 20%, rgba(74, 236, 208, 0.14), transparent 40%),
+    radial-gradient(circle at 72% 22%, rgba(130, 161, 255, 0.14), transparent 36%),
+    radial-gradient(circle at 58% 80%, rgba(252, 182, 230, 0.1), transparent 42%);
+  --bg-flow-band: linear-gradient(
+    120deg,
+    transparent 22%,
+    rgba(80, 233, 208, 0.09) 40%,
+    rgba(139, 169, 255, 0.09) 56%,
+    rgba(248, 171, 229, 0.06) 66%,
+    transparent 82%
+  );
+  --bg-flow-opacity: 1;
+  --bg-orb-1: rgba(75, 225, 203, 0.18);
+  --bg-orb-2: rgba(124, 145, 255, 0.18);
+  --bg-orb-3: rgba(248, 171, 229, 0.12);
+  --primary: #45ddc9;
+  --primary-soft: rgba(69, 221, 201, 0.22);
+  --secondary: #8fa6ff;
+  --accent: #f8b2df;
+  --button-primary-bg: linear-gradient(145deg, #4be5ce 0%, #3cc9c9 52%, #6aa9ff 100%);
+  --button-primary-text: #f3ffff;
+  --button-secondary-bg: rgba(223, 248, 247, 0.86);
+  --button-secondary-text: #1d4556;
+  --glow-color: rgba(85, 232, 209, 0.24);
+  --btn-primary-gradient: var(--button-primary-bg);
+  --btn-primary-shadow: 0 16px 30px rgba(28, 91, 101, 0.24);
+  --hover-glow-gradient: radial-gradient(circle at 50% 50%, rgba(85, 232, 209, 0.24), transparent 70%);
+  --text-primary: #103447;
+  --text-secondary: #285569;
+  --text-muted: #4e7d8f;
+  --border-color: rgba(103, 202, 203, 0.4);
+  --card-bg: linear-gradient(155deg, rgba(231, 252, 250, 0.78), rgba(225, 237, 255, 0.74));
+  --card-border: rgba(115, 203, 207, 0.42);
+  --card-shadow: 0 14px 30px rgba(20, 88, 98, 0.18);
+  --input-bg: rgba(237, 253, 250, 0.86);
+  --input-border: rgba(108, 198, 199, 0.46);
+  --card-inner-border: rgba(210, 255, 247, 0.54);
+  --card-glow: radial-gradient(circle at 80% -10%, rgba(80, 233, 208, 0.18), transparent 52%);
+  --shadow-soft: var(--card-shadow);
+  --modal-overlay: rgba(17, 60, 69, 0.3);
+  --modal-bg: linear-gradient(155deg, rgba(232, 252, 250, 0.9), rgba(226, 236, 255, 0.82));
+  --modal-border: rgba(120, 210, 211, 0.45);
+  --tag-default-border: rgba(143, 230, 220, 0.4);
+  --tag-default-bg: rgba(81, 231, 212, 0.12);
+  --tag-default-text: #2c6572;
+  --tag-success-border: rgba(142, 242, 200, 0.5);
+  --tag-success-bg: rgba(94, 226, 186, 0.2);
+  --tag-success-text: #15604b;
+  --tag-warning-border: rgba(255, 212, 150, 0.5);
+  --tag-warning-bg: rgba(255, 198, 138, 0.2);
+  --tag-warning-text: #7b4c18;
+  --tag-danger-border: rgba(255, 170, 193, 0.5);
+  --tag-danger-bg: rgba(255, 170, 193, 0.2);
+  --tag-danger-text: #7d2f4d;
+  --chart-axis: rgba(189, 244, 235, 0.24);
+  --chart-label: #2f6275;
+  --chart-grid: rgba(109, 190, 194, 0.18);
+  --chart-line-start: #57efd8;
+  --chart-line-end: #8caeff;
+  --chart-area-start: rgba(87, 239, 216, 0.28);
+  --chart-area-end: rgba(140, 174, 255, 0.04);
+  --chart-tooltip-bg: rgba(244, 255, 255, 0.95);
+  --chart-tooltip-border: rgba(128, 212, 217, 0.45);
+  --chart-tooltip-text: #1c4959;
+  --cursor-dot: #ebffff;
+  --cursor-shadow: rgba(78, 207, 193, 0.72);
+  --cursor-ring-gradient: radial-gradient(circle at 28% 28%, rgba(82, 226, 208, 0.2), rgba(130, 161, 255, 0.14), rgba(8, 20, 34, 0));
+  --bg-base: var(--bg-primary);
+  --bg-surface: var(--bg-secondary);
+  --border: var(--border-color);
+}
+
+html[data-skin='cosmos'][data-scheme='dark'] {
+  --glow-color: rgba(122, 140, 255, 0.18);
+  --chart-line-start: #9badff;
+  --chart-line-end: #73b4ff;
+}
+
+html[data-skin='aurora'][data-scheme='dark'] {
+  --bg-main-gradient:
+    radial-gradient(circle at 18% 14%, rgba(66, 198, 182, 0.2), transparent 36%),
+    radial-gradient(circle at 82% 18%, rgba(103, 124, 214, 0.2), transparent 34%),
+    radial-gradient(circle at 56% 88%, rgba(187, 126, 182, 0.1), transparent 40%),
+    linear-gradient(160deg, #07161f 0%, #0b2635 42%, #121b33 100%);
+  --bg-soft-glow:
+    radial-gradient(circle at 20% 20%, rgba(66, 198, 182, 0.1), transparent 40%),
+    radial-gradient(circle at 72% 22%, rgba(120, 142, 228, 0.12), transparent 36%),
+    radial-gradient(circle at 58% 80%, rgba(192, 123, 178, 0.07), transparent 42%);
+  --bg-flow-band: linear-gradient(
+    120deg,
+    transparent 22%,
+    rgba(68, 196, 181, 0.08) 40%,
+    rgba(116, 140, 232, 0.08) 56%,
+    rgba(192, 123, 178, 0.05) 66%,
+    transparent 82%
+  );
+  --bg-flow-opacity: 1;
+  --primary: #4cd8ca;
+  --secondary: #8ba7ff;
+  --accent: #d8a8d5;
+  --button-primary-bg: linear-gradient(145deg, #47d5c7 0%, #40b9bd 52%, #6796f5 100%);
+  --button-secondary-bg: rgba(21, 47, 61, 0.76);
+  --button-secondary-text: #d4ecf3;
+  --card-bg: linear-gradient(155deg, rgba(13, 44, 59, 0.82), rgba(16, 30, 52, 0.8));
+  --card-border: rgba(104, 183, 188, 0.4);
+  --card-shadow: 0 18px 36px rgba(2, 16, 23, 0.52);
+  --border-color: rgba(97, 171, 180, 0.38);
+  --input-bg: rgba(12, 34, 47, 0.74);
+  --input-border: rgba(99, 175, 182, 0.44);
+  --text-primary: #e9fcff;
+  --text-secondary: #bbdde5;
+  --text-muted: #87afb8;
+  --chart-line-start: #60e9d8;
+  --chart-line-end: #9ab2ff;
+  --chart-area-start: rgba(96, 233, 216, 0.3);
+  --chart-area-end: rgba(154, 178, 255, 0.06);
+  --chart-label: #bfe4eb;
+  --chart-grid: rgba(98, 175, 183, 0.2);
+  --chart-tooltip-bg: rgba(10, 37, 48, 0.92);
+  --chart-tooltip-border: rgba(102, 183, 187, 0.44);
+  --chart-tooltip-text: #e9ffff;
+  --cursor-shadow: rgba(96, 233, 216, 0.68);
+  --cursor-ring-gradient: radial-gradient(circle at 28% 28%, rgba(96, 233, 216, 0.2), rgba(139, 167, 255, 0.14), rgba(5, 15, 24, 0));
+  --bg-base: var(--bg-primary);
+  --bg-surface: var(--bg-secondary);
+  --border: var(--border-color);
+  --shadow-soft: var(--card-shadow);
+}
+
+body.eu-bg-off {
+  background: linear-gradient(160deg, var(--bg-primary) 0%, var(--bg-secondary) 60%, var(--bg-primary) 100%);
+}
+
+body.eu-bg-off::before,
+body.eu-bg-off::after {
+  display: none;
+}
+
+body.eu-reduced-motion * {
+  scroll-behavior: auto !important;
+}
+
+body.eu-reduced-motion::after {
+  animation: none;
+}
+
+body.eu-cursor-hidden,
+body.eu-cursor-hidden * {
+  cursor: none !important;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+}
+
+p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+@layer components {
+  .eu-glass {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(var(--blur-md));
+    -webkit-backdrop-filter: blur(var(--blur-md));
+  }
+
+  .eu-hover-glow {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .eu-hover-glow::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--hover-glow-gradient);
+    opacity: 0;
+    transition: opacity 240ms ease, transform 240ms ease;
+    transform: scale(0.98);
+  }
+
+  .eu-hover-glow:hover::after {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+
+  .eu-page-title {
+    @apply text-3xl font-semibold tracking-tight md:text-4xl;
+  }
+
+  .eu-sub-title {
+    @apply text-base font-medium;
+    color: var(--text-secondary);
+  }
+
+  .eu-body {
+    @apply text-sm md:text-[15px];
+    color: var(--text-secondary);
+  }
+
+  .eu-caption {
+    @apply text-xs;
+    color: var(--text-muted);
+  }
+
+  .eu-link {
+    color: var(--secondary);
+  }
+
+  .eu-link:hover {
+    color: var(--primary);
+  }
+}
+
+@keyframes eu-aurora-flow {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    background-position: 0% 50%;
+  }
+  50% {
+    transform: translate3d(2%, 1%, 0) scale(1.03);
+    background-position: 100% 50%;
+  }
+  100% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    background-position: 0% 50%;
+  }
+}
